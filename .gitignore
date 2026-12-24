@@ -1,0 +1,11 @@
+# Simulation output files
+*.vvp
+*.vcd
+
+# Local backup copies
+/backup/
+
+# Editor and operating system files
+.vscode/
+.DS_Store
+Thumbs.db

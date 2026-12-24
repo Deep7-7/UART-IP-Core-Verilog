@@ -1,0 +1,2050 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.72+34 (git sha1 f91aacab1, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+
+-- Running command `read_verilog -D SYNTHESIS rtl/baud_generator.v rtl/uart_tx.v rtl/uart_rx.v rtl/uart_core.v; hierarchy -check -top uart_core; synth -top uart_core; check; stat' --
+
+1. Executing Verilog-2005 frontend: rtl/baud_generator.v
+Parsing Verilog input from `rtl/baud_generator.v' to AST representation.
+Generating RTLIL representation for module `\baud_generator'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/uart_tx.v
+Parsing Verilog input from `rtl/uart_tx.v' to AST representation.
+Generating RTLIL representation for module `\uart_tx'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/uart_rx.v
+Parsing Verilog input from `rtl/uart_rx.v' to AST representation.
+Generating RTLIL representation for module `\uart_rx'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/uart_core.v
+Parsing Verilog input from `rtl/uart_core.v' to AST representation.
+Generating RTLIL representation for module `\uart_core'.
+Successfully finished Verilog frontend.
+
+5. Executing HIERARCHY pass (managing design hierarchy).
+
+5.1. Analyzing design hierarchy..
+Top module:  \uart_core
+Used module:     \uart_rx
+Used module:     \uart_tx
+Used module:     \baud_generator
+Parameter \CLOCK_FREQ = 50000000
+Parameter \BAUD_RATE = 9600
+Parameter \PARITY_MODE = 0
+
+5.2. Executing AST frontend in derive mode using pre-parsed AST for module `\uart_rx'.
+Parameter \CLOCK_FREQ = 50000000
+Parameter \BAUD_RATE = 9600
+Parameter \PARITY_MODE = 0
+Generating RTLIL representation for module `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Parameter \PARITY_MODE = 0
+
+5.3. Executing AST frontend in derive mode using pre-parsed AST for module `\uart_tx'.
+Parameter \PARITY_MODE = 0
+Generating RTLIL representation for module `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Parameter \CLOCK_FREQ = 50000000
+Parameter \BAUD_RATE = 9600
+
+5.4. Executing AST frontend in derive mode using pre-parsed AST for module `\baud_generator'.
+Parameter \CLOCK_FREQ = 50000000
+Parameter \BAUD_RATE = 9600
+Generating RTLIL representation for module `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+
+5.5. Analyzing design hierarchy..
+Top module:  \uart_core
+Used module:     $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx
+Used module:     $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000
+Used module:     $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator
+
+5.6. Analyzing design hierarchy..
+Top module:  \uart_core
+Used module:     $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx
+Used module:     $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000
+Used module:     $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator
+Removing unused module `\uart_rx'.
+Removing unused module `\uart_tx'.
+Removing unused module `\baud_generator'.
+Removed 3 unused modules.
+
+6. Executing SYNTH pass.
+
+6.1. Executing HIERARCHY pass (managing design hierarchy).
+
+6.1.1. Analyzing design hierarchy..
+Top module:  \uart_core
+Used module:     $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx
+Used module:     $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000
+Used module:     $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator
+
+6.1.2. Analyzing design hierarchy..
+Top module:  \uart_core
+Used module:     $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx
+Used module:     $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000
+Used module:     $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator
+Removed 0 unused modules.
+
+6.2. Executing PROC pass (convert processes to netlists).
+
+6.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 3 empty switches in `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.$rtl/uart_tx.v:51$proc$79'.
+Found and cleaned up 3 empty switches in `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.$rtl/uart_rx.v:103$proc$47'.
+Cleaned up 6 empty switches.
+
+6.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $rtl/baud_generator.v:53$proc$82 in module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator.
+Marked 3 switch rules as full_case in process $rtl/uart_tx.v:51$proc$79 in module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.
+Marked 9 switch rules as full_case in process $rtl/uart_rx.v:103$proc$47 in module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.
+Marked 1 switch rules as full_case in process $rtl/uart_rx.v:71$proc$44 in module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.
+Removed a total of 0 dead cases.
+
+6.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 10 redundant assignments.
+Promoted 3 assignments to connections.
+
+6.2.4. Executing PROC_INIT pass (extract init attributes).
+
+6.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \reset in `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator.$rtl/baud_generator.v:53$proc$82'.
+Found async reset \reset in `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.$rtl/uart_tx.v:51$proc$79'.
+Found async reset \reset in `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.$rtl/uart_rx.v:103$proc$47'.
+Found async reset \reset in `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.$rtl/uart_rx.v:71$proc$44'.
+
+6.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~19 debug messages>
+
+6.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator.$rtl/baud_generator.v:53$proc$82'.
+     1/2: $0\baud_tick[0:0]
+     2/2: $0\count[12:0]
+Creating decoders for process `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.$rtl/uart_tx.v:51$proc$79'.
+     1/6: $0\tx_done[0:0]
+     2/6: $0\parity_bit[0:0]
+     3/6: $0\bit_index[3:0]
+     4/6: $0\shift_reg[7:0]
+     5/6: $0\state[2:0]
+     6/6: $0\tx_serial[0:0]
+Creating decoders for process `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.$rtl/uart_rx.v:103$proc$47'.
+     1/14: $3$lookahead\shift_reg$46[7:0]$62
+     2/14: $3$bitselwrite$pos$rtl/uart_rx.v:166$43[2:0]$61
+     3/14: $0\clock_count[31:0]
+     4/14: $2$lookahead\shift_reg$46[7:0]$53
+     5/14: $2$bitselwrite$pos$rtl/uart_rx.v:166$43[2:0]$52
+     6/14: $1$lookahead\shift_reg$46[7:0]$51
+     7/14: $1$bitselwrite$pos$rtl/uart_rx.v:166$43[2:0]$50
+     8/14: $0\parity_error[0:0]
+     9/14: $0\framing_error[0:0]
+    10/14: $0\rx_valid[0:0]
+    11/14: $0\parity_bad[0:0]
+    12/14: $0\rx_data[7:0]
+    13/14: $0\bit_index[2:0]
+    14/14: $0\state[2:0]
+Creating decoders for process `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.$rtl/uart_rx.v:71$proc$44'.
+     1/3: $0\rx_sync_d[0:0]
+     2/3: $0\rx_sync[0:0]
+     3/3: $0\rx_meta[0:0]
+
+6.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+6.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator.\baud_tick' using process `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator.$rtl/baud_generator.v:53$proc$82'.
+  created $adff cell `$procdff$304' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator.\count' using process `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator.$rtl/baud_generator.v:53$proc$82'.
+  created $adff cell `$procdff$307' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.\tx_serial' using process `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.$rtl/uart_tx.v:51$proc$79'.
+  created $adff cell `$procdff$310' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.\tx_done' using process `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.$rtl/uart_tx.v:51$proc$79'.
+  created $adff cell `$procdff$313' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.\state' using process `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.$rtl/uart_tx.v:51$proc$79'.
+  created $adff cell `$procdff$316' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.\shift_reg' using process `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.$rtl/uart_tx.v:51$proc$79'.
+  created $adff cell `$procdff$319' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.\bit_index' using process `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.$rtl/uart_tx.v:51$proc$79'.
+  created $adff cell `$procdff$322' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.\parity_bit' using process `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.$rtl/uart_tx.v:51$proc$79'.
+  created $adff cell `$procdff$325' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.\state' using process `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.$rtl/uart_rx.v:103$proc$47'.
+  created $adff cell `$procdff$328' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.\shift_reg' using process `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.$rtl/uart_rx.v:103$proc$47'.
+  created $adff cell `$procdff$331' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.\bit_index' using process `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.$rtl/uart_rx.v:103$proc$47'.
+  created $adff cell `$procdff$334' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.\rx_data' using process `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.$rtl/uart_rx.v:103$proc$47'.
+  created $adff cell `$procdff$337' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.\rx_valid' using process `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.$rtl/uart_rx.v:103$proc$47'.
+  created $adff cell `$procdff$340' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.\framing_error' using process `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.$rtl/uart_rx.v:103$proc$47'.
+  created $adff cell `$procdff$343' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.\parity_error' using process `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.$rtl/uart_rx.v:103$proc$47'.
+  created $adff cell `$procdff$346' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.\clock_count' using process `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.$rtl/uart_rx.v:103$proc$47'.
+  created $adff cell `$procdff$349' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.\parity_bad' using process `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.$rtl/uart_rx.v:103$proc$47'.
+  created $adff cell `$procdff$352' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.$bitselwrite$pos$rtl/uart_rx.v:166$43' using process `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.$rtl/uart_rx.v:103$proc$47'.
+  created $adff cell `$procdff$355' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.$lookahead\shift_reg$46' using process `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.$rtl/uart_rx.v:103$proc$47'.
+  created $adff cell `$procdff$358' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.\rx_meta' using process `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.$rtl/uart_rx.v:71$proc$44'.
+  created $adff cell `$procdff$361' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.\rx_sync' using process `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.$rtl/uart_rx.v:71$proc$44'.
+  created $adff cell `$procdff$364' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.\rx_sync_d' using process `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.$rtl/uart_rx.v:71$proc$44'.
+  created $adff cell `$procdff$367' with positive edge clock and positive level reset.
+
+6.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+6.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator.$rtl/baud_generator.v:53$proc$82'.
+Removing empty process `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator.$rtl/baud_generator.v:53$proc$82'.
+Found and cleaned up 8 empty switches in `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.$rtl/uart_tx.v:51$proc$79'.
+Removing empty process `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.$rtl/uart_tx.v:51$proc$79'.
+Found and cleaned up 10 empty switches in `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.$rtl/uart_rx.v:103$proc$47'.
+Removing empty process `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.$rtl/uart_rx.v:103$proc$47'.
+Removing empty process `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.$rtl/uart_rx.v:71$proc$44'.
+Cleaned up 19 empty switches.
+
+6.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_core.
+Optimizing module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator.
+<suppressed ~2 debug messages>
+Optimizing module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.
+<suppressed ~11 debug messages>
+Optimizing module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.
+<suppressed ~23 debug messages>
+
+6.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_core.
+Optimizing module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator.
+Optimizing module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.
+Optimizing module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.
+
+6.4. Executing CHECK pass (checking for obvious problems).
+Checking module uart_core...
+Checking module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator...
+Checking module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000...
+Checking module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx...
+Found and reported 0 problems.
+
+6.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_core..
+Finding unused cells or wires in module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator..
+Finding unused cells or wires in module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000..
+Finding unused cells or wires in module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx..
+Removed 8 unused cells and 108 unused wires.
+<suppressed ~11 debug messages>
+
+6.6. Executing OPT pass (performing simple optimizations).
+
+6.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_core.
+Optimizing module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator.
+Optimizing module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.
+Optimizing module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.
+
+6.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_core'.
+Computing hashes of 3 cells of `\uart_core'.
+Finding duplicate cells in `\uart_core'.
+Finding identical cells in module `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Computing hashes of 6 cells of `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Finding duplicate cells in `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Finding identical cells in module `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Computing hashes of 50 cells of `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Finding duplicate cells in `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Computing hashes of 39 cells of `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Finding duplicate cells in `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+<suppressed ~33 debug messages>
+Finding identical cells in module `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Computing hashes of 85 cells of `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Finding duplicate cells in `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Computing hashes of 66 cells of `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Finding duplicate cells in `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+<suppressed ~57 debug messages>
+Removed a total of 30 cells.
+
+6.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart_core..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$175.
+Removed 1 multiplexer ports.
+<suppressed ~78 debug messages>
+
+6.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart_core.
+  Optimizing cells in module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator.
+  Optimizing cells in module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.
+  Optimizing cells in module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.
+Performed a total of 0 changes.
+
+6.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_core'.
+Computing hashes of 3 cells of `\uart_core'.
+Finding duplicate cells in `\uart_core'.
+Finding identical cells in module `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Computing hashes of 6 cells of `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Finding duplicate cells in `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Finding identical cells in module `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Computing hashes of 39 cells of `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Finding duplicate cells in `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Finding identical cells in module `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Computing hashes of 65 cells of `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Finding duplicate cells in `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Computing hashes of 63 cells of `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Finding duplicate cells in `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+6.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_core..
+Finding unused cells or wires in module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator..
+Finding unused cells or wires in module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000..
+Finding unused cells or wires in module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx..
+Removed 0 unused cells and 33 unused wires.
+<suppressed ~2 debug messages>
+
+6.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_core.
+Optimizing module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator.
+Optimizing module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.
+Optimizing module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.
+
+6.6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart_core..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~79 debug messages>
+
+6.6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart_core.
+  Optimizing cells in module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator.
+  Optimizing cells in module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.
+  Optimizing cells in module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.
+    New ctrl vector for $pmux cell $procmux$189: { $auto$opt_reduce.cc:137:opt_pmux$369 $procmux$202_CMP }
+  Optimizing cells in module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.
+Performed a total of 1 changes.
+
+6.6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_core'.
+Computing hashes of 3 cells of `\uart_core'.
+Finding duplicate cells in `\uart_core'.
+Finding identical cells in module `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Computing hashes of 6 cells of `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Finding duplicate cells in `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Finding identical cells in module `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Computing hashes of 39 cells of `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Finding duplicate cells in `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Finding identical cells in module `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Computing hashes of 64 cells of `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Finding duplicate cells in `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Removed a total of 0 cells.
+
+6.6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_core..
+Finding unused cells or wires in module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator..
+Finding unused cells or wires in module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000..
+Finding unused cells or wires in module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx..
+
+6.6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_core.
+Optimizing module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator.
+Optimizing module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.
+Optimizing module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.
+
+6.6.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.6.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart_core..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~75 debug messages>
+
+6.6.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart_core.
+  Optimizing cells in module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator.
+  Optimizing cells in module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.
+  Optimizing cells in module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.
+Performed a total of 0 changes.
+
+6.6.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_core'.
+Computing hashes of 3 cells of `\uart_core'.
+Finding duplicate cells in `\uart_core'.
+Finding identical cells in module `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Computing hashes of 6 cells of `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Finding duplicate cells in `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Finding identical cells in module `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Computing hashes of 39 cells of `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Finding duplicate cells in `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Finding identical cells in module `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Computing hashes of 64 cells of `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Finding duplicate cells in `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Removed a total of 0 cells.
+
+6.6.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.6.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_core..
+Finding unused cells or wires in module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator..
+Finding unused cells or wires in module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000..
+Finding unused cells or wires in module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx..
+
+6.6.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_core.
+Optimizing module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator.
+Optimizing module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.
+Optimizing module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.
+
+6.6.23. Finished fast OPT passes. (There is nothing left to do.)
+
+6.7. Executing FSM pass (extract and optimize FSM).
+
+6.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+Not marking $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.state as FSM state register:
+    Users of register don't seem to benefit from recoding.
+Not marking $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.state as FSM state register:
+    Users of register don't seem to benefit from recoding.
+
+6.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+6.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+6.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_core..
+Finding unused cells or wires in module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator..
+Finding unused cells or wires in module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000..
+Finding unused cells or wires in module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx..
+
+6.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+6.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+6.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+6.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+6.8. Executing OPT pass (performing simple optimizations).
+
+6.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_core.
+Optimizing module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator.
+Optimizing module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.
+Optimizing module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.
+
+6.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_core'.
+Computing hashes of 3 cells of `\uart_core'.
+Finding duplicate cells in `\uart_core'.
+Finding identical cells in module `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Computing hashes of 6 cells of `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Finding duplicate cells in `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Finding identical cells in module `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Computing hashes of 39 cells of `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Finding duplicate cells in `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Finding identical cells in module `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Computing hashes of 64 cells of `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Finding duplicate cells in `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Removed a total of 0 cells.
+
+6.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart_core..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~75 debug messages>
+
+6.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart_core.
+  Optimizing cells in module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator.
+  Optimizing cells in module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.
+  Optimizing cells in module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.
+Performed a total of 0 changes.
+
+6.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_core'.
+Computing hashes of 3 cells of `\uart_core'.
+Finding duplicate cells in `\uart_core'.
+Finding identical cells in module `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Computing hashes of 6 cells of `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Finding duplicate cells in `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Finding identical cells in module `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Computing hashes of 39 cells of `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Finding duplicate cells in `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Finding identical cells in module `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Computing hashes of 64 cells of `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Finding duplicate cells in `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Removed a total of 0 cells.
+
+6.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$325 ($adff) from module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000 (D = 1'0, Q = \parity_bit).
+Adding EN signal on $procdff$310 ($adff) from module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000 (D = $0\tx_serial[0:0], Q = \tx_serial).
+Adding EN signal on $procdff$319 ($adff) from module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000 (D = $0\shift_reg[7:0], Q = \shift_reg).
+Adding EN signal on $procdff$322 ($adff) from module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000 (D = $0\bit_index[3:0], Q = \bit_index).
+Adding EN signal on $procdff$316 ($adff) from module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000 (D = $0\state[2:0], Q = \state).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$370 ($adffe) from module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.
+Adding EN signal on $procdff$331 ($adff) from module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx (D = $rtl/uart_rx.v:166$or$69_Y, Q = \shift_reg).
+Adding EN signal on $procdff$334 ($adff) from module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx (D = $0\bit_index[2:0], Q = \bit_index).
+Adding EN signal on $procdff$337 ($adff) from module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx (D = \shift_reg, Q = \rx_data).
+Adding EN signal on $procdff$352 ($adff) from module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx (D = 1'0, Q = \parity_bad).
+Adding EN signal on $procdff$328 ($adff) from module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx (D = $0\state[2:0], Q = \state).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$443 ($adffe) from module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.
+
+6.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_core..
+Finding unused cells or wires in module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator..
+Finding unused cells or wires in module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000..
+Finding unused cells or wires in module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx..
+Removed 11 unused cells and 11 unused wires.
+<suppressed ~13 debug messages>
+
+6.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_core.
+Optimizing module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator.
+Optimizing module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.
+<suppressed ~3 debug messages>
+Optimizing module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.
+<suppressed ~4 debug messages>
+
+6.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart_core..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~58 debug messages>
+
+6.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart_core.
+  Optimizing cells in module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator.
+  Optimizing cells in module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.
+  Optimizing cells in module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.
+Performed a total of 0 changes.
+
+6.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_core'.
+Computing hashes of 3 cells of `\uart_core'.
+Finding duplicate cells in `\uart_core'.
+Finding identical cells in module `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Computing hashes of 6 cells of `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Finding duplicate cells in `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Finding identical cells in module `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Computing hashes of 59 cells of `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Finding duplicate cells in `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Computing hashes of 49 cells of `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Finding duplicate cells in `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+<suppressed ~30 debug messages>
+Finding identical cells in module `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Computing hashes of 68 cells of `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Finding duplicate cells in `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Computing hashes of 66 cells of `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Finding duplicate cells in `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+<suppressed ~6 debug messages>
+Removed a total of 12 cells.
+
+6.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $procdff$346 ($adff) from module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.
+
+6.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_core..
+Finding unused cells or wires in module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator..
+Finding unused cells or wires in module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000..
+Finding unused cells or wires in module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx..
+Removed 0 unused cells and 15 unused wires.
+<suppressed ~2 debug messages>
+
+6.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_core.
+Optimizing module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator.
+Optimizing module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.
+Optimizing module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.
+
+6.8.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.8.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart_core..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~60 debug messages>
+
+6.8.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart_core.
+  Optimizing cells in module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator.
+  Optimizing cells in module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.
+    New ctrl vector for $pmux cell $procmux$155: { $procmux$135_CMP $procmux$138_CMP $auto$opt_reduce.cc:137:opt_pmux$464 $procmux$116_CMP }
+  Optimizing cells in module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.
+  Optimizing cells in module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.
+Performed a total of 1 changes.
+
+6.8.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_core'.
+Computing hashes of 3 cells of `\uart_core'.
+Finding duplicate cells in `\uart_core'.
+Finding identical cells in module `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Computing hashes of 6 cells of `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Finding duplicate cells in `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Finding identical cells in module `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Computing hashes of 50 cells of `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Finding duplicate cells in `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Finding identical cells in module `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Computing hashes of 65 cells of `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Finding duplicate cells in `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Removed a total of 0 cells.
+
+6.8.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.8.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_core..
+Finding unused cells or wires in module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator..
+Finding unused cells or wires in module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000..
+Finding unused cells or wires in module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx..
+
+6.8.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_core.
+Optimizing module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator.
+Optimizing module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.
+Optimizing module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.
+
+6.8.23. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.8.24. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart_core..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~57 debug messages>
+
+6.8.25. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart_core.
+  Optimizing cells in module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator.
+  Optimizing cells in module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.
+  Optimizing cells in module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.
+Performed a total of 0 changes.
+
+6.8.26. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_core'.
+Computing hashes of 3 cells of `\uart_core'.
+Finding duplicate cells in `\uart_core'.
+Finding identical cells in module `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Computing hashes of 6 cells of `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Finding duplicate cells in `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Finding identical cells in module `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Computing hashes of 50 cells of `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Finding duplicate cells in `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Finding identical cells in module `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Computing hashes of 65 cells of `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Finding duplicate cells in `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Removed a total of 0 cells.
+
+6.8.27. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.8.28. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_core..
+Finding unused cells or wires in module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator..
+Finding unused cells or wires in module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000..
+Finding unused cells or wires in module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx..
+
+6.8.29. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_core.
+Optimizing module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator.
+Optimizing module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.
+Optimizing module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.
+
+6.8.30. Finished fast OPT passes. (There is nothing left to do.)
+
+6.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 4) from port B of cell $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.$rtl/uart_tx.v:104$eq$80 ($eq).
+Removed top 1 bits (of 3) from port B of cell $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.$procmux$162_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.$procmux$165_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.$procmux$168_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.$auto$simple.cc:214:make_patterns_logic$454 ($ne).
+Removed top 20 bits (of 32) from port B of cell $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.$rtl/uart_rx.v:141$eq$57 ($eq).
+Converting cell $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.$rtl/uart_rx.v:166$neg$67 ($neg) from signed to unsigned.
+Removed top 1 bits (of 4) from port A of cell $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.$rtl/uart_rx.v:166$neg$67 ($neg).
+Removed top 19 bits (of 32) from port B of cell $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.$rtl/uart_rx.v:217$eq$75 ($eq).
+Removed top 1 bits (of 3) from port B of cell $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.$procmux$284_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.$procmux$291_CMP0 ($eq).
+Removed top 1 bits (of 3) from mux cell $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.$procmux$294 ($mux).
+Removed top 2 bits (of 3) from port B of cell $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.$procmux$298_CMP0 ($eq).
+Removed top 1 bits (of 3) from wire $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.$procmux$294_Y.
+
+6.10. Executing PEEPOPT pass (run peephole optimizers).
+
+6.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_core..
+Finding unused cells or wires in module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator..
+Finding unused cells or wires in module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000..
+Finding unused cells or wires in module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+6.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module uart_core:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator:
+  creating $macc model for $rtl/baud_generator.v:68$add$84 ($add).
+  creating $alu model for $macc $rtl/baud_generator.v:68$add$84.
+  creating $alu cell for $rtl/baud_generator.v:68$add$84: $auto$alumacc.cc:578:replace_alu$466
+  created 1 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000:
+  creating $macc model for $rtl/uart_tx.v:112$add$81 ($add).
+  creating $alu model for $macc $rtl/uart_tx.v:112$add$81.
+  creating $alu cell for $rtl/uart_tx.v:112$add$81: $auto$alumacc.cc:578:replace_alu$469
+  created 1 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx:
+  creating $macc model for $rtl/uart_rx.v:236$add$77 ($add).
+  creating $macc model for $rtl/uart_rx.v:179$add$71 ($add).
+  creating $macc model for $rtl/uart_rx.v:166$neg$67 ($neg).
+  creating $alu model for $macc $rtl/uart_rx.v:166$neg$67.
+  creating $alu model for $macc $rtl/uart_rx.v:179$add$71.
+  creating $alu model for $macc $rtl/uart_rx.v:236$add$77.
+  creating $alu cell for $rtl/uart_rx.v:236$add$77: $auto$alumacc.cc:578:replace_alu$472
+  creating $alu cell for $rtl/uart_rx.v:179$add$71: $auto$alumacc.cc:578:replace_alu$475
+  creating $alu cell for $rtl/uart_rx.v:166$neg$67: $auto$alumacc.cc:578:replace_alu$478
+  created 3 $alu and 0 $macc cells.
+
+6.13. Executing SHARE pass (SAT-based resource sharing).
+
+6.14. Executing OPT pass (performing simple optimizations).
+
+6.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_core.
+Optimizing module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator.
+Optimizing module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.
+Optimizing module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.
+
+6.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_core'.
+Computing hashes of 3 cells of `\uart_core'.
+Finding duplicate cells in `\uart_core'.
+Finding identical cells in module `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Computing hashes of 6 cells of `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Finding duplicate cells in `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Finding identical cells in module `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Computing hashes of 50 cells of `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Finding duplicate cells in `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Finding identical cells in module `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Computing hashes of 65 cells of `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Finding duplicate cells in `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Removed a total of 0 cells.
+
+6.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart_core..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~57 debug messages>
+
+6.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart_core.
+  Optimizing cells in module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator.
+  Optimizing cells in module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.
+  Optimizing cells in module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.
+Performed a total of 0 changes.
+
+6.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_core'.
+Computing hashes of 3 cells of `\uart_core'.
+Finding duplicate cells in `\uart_core'.
+Finding identical cells in module `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Computing hashes of 6 cells of `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Finding duplicate cells in `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Finding identical cells in module `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Computing hashes of 50 cells of `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Finding duplicate cells in `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Finding identical cells in module `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Computing hashes of 65 cells of `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Finding duplicate cells in `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Removed a total of 0 cells.
+
+6.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_core..
+Finding unused cells or wires in module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator..
+Finding unused cells or wires in module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000..
+Finding unused cells or wires in module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx..
+
+6.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_core.
+Optimizing module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator.
+Optimizing module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.
+Optimizing module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.
+
+6.14.9. Finished fast OPT passes. (There is nothing left to do.)
+
+6.15. Executing MEMORY pass.
+
+6.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+6.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+6.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+6.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+6.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+6.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_core..
+Finding unused cells or wires in module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator..
+Finding unused cells or wires in module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000..
+Finding unused cells or wires in module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx..
+
+6.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+6.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+6.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_core..
+Finding unused cells or wires in module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator..
+Finding unused cells or wires in module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000..
+Finding unused cells or wires in module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx..
+
+6.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+6.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_core..
+Finding unused cells or wires in module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator..
+Finding unused cells or wires in module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000..
+Finding unused cells or wires in module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx..
+
+6.17. Executing OPT pass (performing simple optimizations).
+
+6.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_core.
+Optimizing module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator.
+<suppressed ~1 debug messages>
+Optimizing module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.
+<suppressed ~20 debug messages>
+Optimizing module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.
+<suppressed ~17 debug messages>
+
+6.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_core'.
+Computing hashes of 3 cells of `\uart_core'.
+Finding duplicate cells in `\uart_core'.
+Finding identical cells in module `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Computing hashes of 5 cells of `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Finding duplicate cells in `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Finding identical cells in module `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Computing hashes of 34 cells of `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Finding duplicate cells in `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Finding identical cells in module `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Computing hashes of 54 cells of `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Finding duplicate cells in `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Computing hashes of 53 cells of `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Finding duplicate cells in `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+6.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_core..
+Finding unused cells or wires in module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator..
+Finding unused cells or wires in module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000..
+Finding unused cells or wires in module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx..
+Removed 0 unused cells and 29 unused wires.
+<suppressed ~3 debug messages>
+
+6.17.5. Finished fast OPT passes.
+
+6.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+6.19. Executing OPT pass (performing simple optimizations).
+
+6.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_core.
+Optimizing module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator.
+Optimizing module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.
+Optimizing module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.
+
+6.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_core'.
+Computing hashes of 3 cells of `\uart_core'.
+Finding duplicate cells in `\uart_core'.
+Finding identical cells in module `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Computing hashes of 5 cells of `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Finding duplicate cells in `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Finding identical cells in module `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Computing hashes of 34 cells of `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Finding duplicate cells in `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Finding identical cells in module `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Computing hashes of 53 cells of `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Finding duplicate cells in `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Removed a total of 0 cells.
+
+6.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart_core..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~19 debug messages>
+
+6.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart_core.
+  Optimizing cells in module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator.
+  Optimizing cells in module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.
+    New ctrl vector for $pmux cell $procmux$155: { $procmux$116_CMP $auto$opt_reduce.cc:137:opt_pmux$464 }
+    New ctrl vector for $pmux cell $procmux$134: { $procmux$138_CMP $auto$opt_reduce.cc:137:opt_pmux$482 $procmux$150_CMP $procmux$105_CMP }
+  Optimizing cells in module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.
+  Optimizing cells in module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.
+    Consolidated identical input bits for $mux cell $procmux$294:
+      Old ports: A=2'10, B=2'00, Y=$auto$wreduce.cc:514:run$465 [1:0]
+      New ports: A=1'1, B=1'0, Y=$auto$wreduce.cc:514:run$465 [1]
+      New connections: $auto$wreduce.cc:514:run$465 [0] = 1'0
+    New ctrl vector for $pmux cell $procmux$279: { $auto$opt_reduce.cc:137:opt_pmux$484 $procmux$202_CMP $procmux$247_CMP }
+  Optimizing cells in module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.
+Performed a total of 4 changes.
+
+6.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_core'.
+Computing hashes of 3 cells of `\uart_core'.
+Finding duplicate cells in `\uart_core'.
+Finding identical cells in module `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Computing hashes of 5 cells of `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Finding duplicate cells in `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Finding identical cells in module `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Computing hashes of 35 cells of `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Finding duplicate cells in `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Finding identical cells in module `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Computing hashes of 54 cells of `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Finding duplicate cells in `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Removed a total of 0 cells.
+
+6.19.6. Executing OPT_SHARE pass.
+
+6.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_core..
+Finding unused cells or wires in module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator..
+Finding unused cells or wires in module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000..
+Finding unused cells or wires in module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx..
+
+6.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_core.
+Optimizing module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator.
+Optimizing module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.
+Optimizing module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.
+<suppressed ~1 debug messages>
+
+6.19.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.19.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart_core..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~18 debug messages>
+
+6.19.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart_core.
+  Optimizing cells in module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator.
+  Optimizing cells in module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.
+  Optimizing cells in module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.
+Performed a total of 0 changes.
+
+6.19.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_core'.
+Computing hashes of 3 cells of `\uart_core'.
+Finding duplicate cells in `\uart_core'.
+Finding identical cells in module `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Computing hashes of 5 cells of `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Finding duplicate cells in `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Finding identical cells in module `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Computing hashes of 35 cells of `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Finding duplicate cells in `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Finding identical cells in module `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Computing hashes of 54 cells of `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Finding duplicate cells in `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Computing hashes of 53 cells of `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Finding duplicate cells in `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+6.19.14. Executing OPT_SHARE pass.
+
+6.19.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.19.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_core..
+Finding unused cells or wires in module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator..
+Finding unused cells or wires in module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000..
+Finding unused cells or wires in module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+6.19.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_core.
+Optimizing module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator.
+Optimizing module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.
+Optimizing module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.
+
+6.19.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.19.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart_core..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~18 debug messages>
+
+6.19.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart_core.
+  Optimizing cells in module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator.
+  Optimizing cells in module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.
+  Optimizing cells in module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.
+Performed a total of 0 changes.
+
+6.19.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_core'.
+Computing hashes of 3 cells of `\uart_core'.
+Finding duplicate cells in `\uart_core'.
+Finding identical cells in module `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Computing hashes of 5 cells of `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Finding duplicate cells in `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Finding identical cells in module `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Computing hashes of 35 cells of `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Finding duplicate cells in `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Finding identical cells in module `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Computing hashes of 53 cells of `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Finding duplicate cells in `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Removed a total of 0 cells.
+
+6.19.22. Executing OPT_SHARE pass.
+
+6.19.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.19.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_core..
+Finding unused cells or wires in module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator..
+Finding unused cells or wires in module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000..
+Finding unused cells or wires in module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx..
+
+6.19.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_core.
+Optimizing module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator.
+Optimizing module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.
+Optimizing module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.
+
+6.19.26. Finished fast OPT passes. (There is nothing left to do.)
+
+6.20. Executing TECHMAP pass (map to technology primitives).
+
+6.20.1. Executing Verilog-2005 frontend: C:\Users\deepk\Downloads\MS download\oss-cad-suite-windows-x64-20261221\oss-cad-suite\bin\../share/yosys/techmap.v
+Parsing Verilog input from `C:\Users\deepk\Downloads\MS download\oss-cad-suite-windows-x64-20261221\oss-cad-suite\bin\../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+6.20.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $reduce_or.
+Using template $paramod$6a42b6fefed750f8a1c58eab59479d960557103c\_90_alu for cells of type $alu.
+Using template $paramod$3ef7d3dd227da7627a99c5e5a6a4deb817573e39\_90_alu for cells of type $alu.
+Using template $paramod$025d767fc934a3e7d59a671de523743ebaa07759\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $eq.
+Using template $paramod$constmap:aaa79bdfe7451deca7ae697c0784fd1c184bd8f2$paramod$40ccfd5a7f1418017a9af25543d0c43a198b5946\_90_shift_shiftx for cells of type $shift.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $and.
+Analyzing pattern of constant bits for this cell:
+Creating constmapped module `$paramod$constmap:ed202111594f0a1b622ac8dc4bd7c990ea27025c$paramod$40ccfd5a7f1418017a9af25543d0c43a198b5946\_90_shift_shiftx'.
+
+6.20.14. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$constmap:ed202111594f0a1b622ac8dc4bd7c990ea27025c$paramod$40ccfd5a7f1418017a9af25543d0c43a198b5946\_90_shift_shiftx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$695.
+    dead port 2/2 on $mux $procmux$689.
+    dead port 2/2 on $mux $procmux$683.
+Removed 3 multiplexer ports.
+<suppressed ~348 debug messages>
+
+6.20.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$constmap:ed202111594f0a1b622ac8dc4bd7c990ea27025c$paramod$40ccfd5a7f1418017a9af25543d0c43a198b5946\_90_shift_shiftx.
+<suppressed ~2 debug messages>
+Removed 0 unused cells and 9 unused wires.
+Using template $paramod$constmap:ed202111594f0a1b622ac8dc4bd7c990ea27025c$paramod$40ccfd5a7f1418017a9af25543d0c43a198b5946\_90_shift_shiftx for cells of type $shift.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $pmux.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $adff.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000011 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000100 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using template $paramod$32a7b7b86c07519b7537abc18e96f0331f97914d\_90_alu for cells of type $alu.
+Using template $paramod$215440792383f7884e57d9c95f84e9552d0bf4ac\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001101 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001101 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~816 debug messages>
+
+6.21. Executing OPT pass (performing simple optimizations).
+
+6.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_core.
+Optimizing module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator.
+<suppressed ~134 debug messages>
+Optimizing module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.
+<suppressed ~111 debug messages>
+Optimizing module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.
+<suppressed ~620 debug messages>
+
+6.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_core'.
+Computing hashes of 3 cells of `\uart_core'.
+Finding duplicate cells in `\uart_core'.
+Finding identical cells in module `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Computing hashes of 92 cells of `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Finding duplicate cells in `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Computing hashes of 84 cells of `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Finding duplicate cells in `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+<suppressed ~24 debug messages>
+Finding identical cells in module `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Computing hashes of 113 cells of `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Finding duplicate cells in `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Computing hashes of 99 cells of `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Finding duplicate cells in `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Computing hashes of 96 cells of `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Finding duplicate cells in `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+<suppressed ~51 debug messages>
+Finding identical cells in module `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Computing hashes of 595 cells of `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Finding duplicate cells in `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Computing hashes of 558 cells of `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Finding duplicate cells in `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Computing hashes of 551 cells of `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Finding duplicate cells in `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Computing hashes of 549 cells of `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Finding duplicate cells in `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Computing hashes of 548 cells of `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Finding duplicate cells in `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+<suppressed ~141 debug messages>
+Removed a total of 72 cells.
+
+6.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_core..
+Finding unused cells or wires in module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator..
+Finding unused cells or wires in module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000..
+Finding unused cells or wires in module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx..
+Removed 39 unused cells and 500 unused wires.
+<suppressed ~42 debug messages>
+
+6.21.5. Finished fast OPT passes.
+
+6.22. Executing ABC pass (technology mapping using ABC).
+
+6.22.1. Summary of detected clock domains:
+  62 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$425, arst=\reset, srst={ }
+  39 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$438, arst=\reset, srst={ }
+  8 cells in clk=\clk, en=$0\rx_valid[0:0], arst=\reset, srst={ }
+  36 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$459, arst=\reset, srst={ }
+  374 cells in clk=\clk, en={ }, arst=\reset, srst={ }
+
+6.22.2. Extracting gate netlist of module `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$425, asynchronously reset by \reset
+
+6.22.3. Extracting gate netlist of module `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$438, asynchronously reset by \reset
+
+6.22.4. Extracting gate netlist of module `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $0\rx_valid[0:0], asynchronously reset by \reset
+
+6.22.5. Extracting gate netlist of module `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$459, asynchronously reset by \reset
+
+6.22.6. Extracting gate netlist of module `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, asynchronously reset by \reset
+
+6.22.7. Summary of detected clock domains:
+  6 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$384, arst=\reset, srst={ }
+  3 cells in clk=\clk, en={ }, arst=\reset, srst={ }
+  21 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$393, arst=\reset, srst={ }
+  25 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$404, arst=\reset, srst={ }
+  38 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$421, arst=\reset, srst={ }
+
+6.22.8. Extracting gate netlist of module `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$384, asynchronously reset by \reset
+
+6.22.9. Extracting gate netlist of module `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, asynchronously reset by \reset
+
+6.22.10. Extracting gate netlist of module `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$393, asynchronously reset by \reset
+
+6.22.11. Extracting gate netlist of module `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$404, asynchronously reset by \reset
+
+6.22.12. Extracting gate netlist of module `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$421, asynchronously reset by \reset
+
+6.22.13. Summary of detected clock domains:
+  77 cells in clk=\clk, en={ }, arst=\reset, srst={ }
+
+6.22.14. Extracting gate netlist of module `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, asynchronously reset by \reset
+
+6.22.15. Summary of detected clock domains:
+  3 cells in clk={ }, en={ }, arst={ }, srst={ }
+
+6.22.16. Extracting gate netlist of module `\uart_core' to `<abc-temp-dir>/input.blif'..
+No matching clock domain found. Not extracting any FF cells.
+
+6.22.16.1. Executed ABC.
+Extracted 54 gates and 75 wires to a netlist network with 20 inputs and 10 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+6.22.16.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        8
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:              NAND cells:       32
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:              XNOR cells:        2
+ABC RESULTS:               XOR cells:        2
+ABC RESULTS:        internal signals:       45
+ABC RESULTS:           input signals:       20
+ABC RESULTS:          output signals:       10
+Removing temp directory.
+
+6.22.16.1. Executed ABC.
+Extracted 36 gates and 58 wires to a netlist network with 21 inputs and 18 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+6.22.16.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       10
+ABC RESULTS:            ANDNOT cells:        5
+ABC RESULTS:               BUF cells:        1
+ABC RESULTS:              NAND cells:        1
+ABC RESULTS:               NOR cells:        8
+ABC RESULTS:               NOT cells:        3
+ABC RESULTS:                OR cells:        4
+ABC RESULTS:             ORNOT cells:        1
+ABC RESULTS:              XNOR cells:        1
+ABC RESULTS:        internal signals:       19
+ABC RESULTS:           input signals:       21
+ABC RESULTS:          output signals:       18
+Removing temp directory.
+
+6.22.16.1. Executed ABC.
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Don't call ABC as there is nothing to map.
+Removing temp directory.
+
+6.22.16.1. Executed ABC.
+Extracted 33 gates and 47 wires to a netlist network with 13 inputs and 12 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+6.22.16.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        6
+ABC RESULTS:            ANDNOT cells:        3
+ABC RESULTS:              NAND cells:        1
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:               NOT cells:        3
+ABC RESULTS:                OR cells:        7
+ABC RESULTS:             ORNOT cells:        1
+ABC RESULTS:        internal signals:       22
+ABC RESULTS:           input signals:       13
+ABC RESULTS:          output signals:       12
+Removing temp directory.
+
+6.22.16.1. Executed ABC.
+Extracted 337 gates and 379 wires to a netlist network with 41 inputs and 49 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+6.22.16.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       77
+ABC RESULTS:            ANDNOT cells:       14
+ABC RESULTS:              NAND cells:        7
+ABC RESULTS:               NOR cells:       14
+ABC RESULTS:               NOT cells:        3
+ABC RESULTS:                OR cells:       13
+ABC RESULTS:             ORNOT cells:        5
+ABC RESULTS:              XNOR cells:        2
+ABC RESULTS:               XOR cells:       19
+ABC RESULTS:        internal signals:      289
+ABC RESULTS:           input signals:       41
+ABC RESULTS:          output signals:       49
+Removing temp directory.
+
+6.22.16.1. Executed ABC.
+Extracted 5 gates and 13 wires to a netlist network with 7 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+6.22.16.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:                OR cells:        2
+ABC RESULTS:        internal signals:        3
+ABC RESULTS:           input signals:        7
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+6.22.16.1. Executed ABC.
+Extracted 2 gates and 4 wires to a netlist network with 2 inputs and 1 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+6.22.16.2. Re-integrating ABC results.
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:        2
+ABC RESULTS:          output signals:        1
+Removing temp directory.
+
+6.22.16.1. Executed ABC.
+Extracted 13 gates and 33 wires to a netlist network with 19 inputs and 13 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+6.22.16.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:               MUX cells:        7
+ABC RESULTS:              NAND cells:        1
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:       19
+ABC RESULTS:          output signals:       13
+Removing temp directory.
+
+6.22.16.1. Executed ABC.
+Extracted 21 gates and 31 wires to a netlist network with 9 inputs and 9 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+6.22.16.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        7
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:              NAND cells:        3
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:        6
+ABC RESULTS:        internal signals:       13
+ABC RESULTS:           input signals:        9
+ABC RESULTS:          output signals:        9
+Removing temp directory.
+
+6.22.16.1. Executed ABC.
+Extracted 35 gates and 46 wires to a netlist network with 10 inputs and 11 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+6.22.16.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        5
+ABC RESULTS:            ANDNOT cells:        3
+ABC RESULTS:               MUX cells:        1
+ABC RESULTS:              NAND cells:        4
+ABC RESULTS:               NOR cells:        3
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:                OR cells:        2
+ABC RESULTS:             ORNOT cells:        3
+ABC RESULTS:        internal signals:       25
+ABC RESULTS:           input signals:       10
+ABC RESULTS:          output signals:       11
+Removing temp directory.
+
+6.22.16.1. Executed ABC.
+Extracted 63 gates and 77 wires to a netlist network with 13 inputs and 14 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+6.22.16.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       18
+ABC RESULTS:            ANDNOT cells:        6
+ABC RESULTS:              NAND cells:        3
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:                OR cells:        2
+ABC RESULTS:              XNOR cells:        2
+ABC RESULTS:               XOR cells:        8
+ABC RESULTS:        internal signals:       50
+ABC RESULTS:           input signals:       13
+ABC RESULTS:          output signals:       14
+Removing temp directory.
+
+6.22.16.1. Executed ABC.
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Don't call ABC as there is nothing to map.
+Removing temp directory.
+Removing global temp directory.
+
+6.23. Executing OPT pass (performing simple optimizations).
+
+6.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_core.
+Optimizing module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator.
+Optimizing module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000.
+Optimizing module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx.
+
+6.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_core'.
+Computing hashes of 3 cells of `\uart_core'.
+Finding duplicate cells in `\uart_core'.
+Finding identical cells in module `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Computing hashes of 56 cells of `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Finding duplicate cells in `$paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator'.
+Finding identical cells in module `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Computing hashes of 78 cells of `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Finding duplicate cells in `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Computing hashes of 74 cells of `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+Finding duplicate cells in `$paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000'.
+<suppressed ~12 debug messages>
+Finding identical cells in module `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Computing hashes of 314 cells of `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Finding duplicate cells in `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Computing hashes of 313 cells of `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+Finding duplicate cells in `$paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx'.
+<suppressed ~3 debug messages>
+Removed a total of 5 cells.
+
+6.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_core..
+Finding unused cells or wires in module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator..
+Finding unused cells or wires in module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000..
+Finding unused cells or wires in module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx..
+Removed 0 unused cells and 514 unused wires.
+<suppressed ~3 debug messages>
+
+6.23.5. Finished fast OPT passes.
+
+6.24. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `uart_core'. Setting top module to uart_core.
+
+6.24.1. Analyzing design hierarchy..
+Top module:  \uart_core
+Used module:     $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx
+Used module:     $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000
+Used module:     $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator
+
+6.24.2. Analyzing design hierarchy..
+Top module:  \uart_core
+Used module:     $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx
+Used module:     $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000
+Used module:     $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator
+Removed 0 unused modules.
+
+6.25. Printing statistics.
+
+=== uart_core ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       14 wires
+       28 wire bits
+       14 public wires
+       28 public wire bits
+       13 ports
+       27 port bits
+        3 submodules
+        1   $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator
+        1   $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx
+        1   $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000
+
+=== $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       34 wires
+       58 wire bits
+        4 public wires
+       16 public wire bits
+        3 ports
+        3 port bits
+       56 cells
+        6   $_ANDNOT_
+       18   $_AND_
+       14   $_DFF_PP0_
+        3   $_NAND_
+        1   $_NOR_
+        2   $_NOT_
+        2   $_OR_
+        2   $_XNOR_
+        8   $_XOR_
+
+=== $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       56 wires
+       87 wire bits
+       12 public wires
+       31 public wire bits
+        8 ports
+       15 port bits
+       74 cells
+        6   $_ANDNOT_
+       14   $_AND_
+       15   $_DFFE_PP0P_
+        1   $_DFFE_PP1P_
+        1   $_DFF_PP0_
+        8   $_MUX_
+        8   $_NAND_
+        4   $_NOR_
+        4   $_NOT_
+        3   $_ORNOT_
+       10   $_OR_
+
+=== $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      232 wires
+      324 wire bits
+       16 public wires
+       65 public wire bits
+        8 ports
+       15 port bits
+      313 cells
+       23   $_ANDNOT_
+      100   $_AND_
+       22   $_DFFE_PP0P_
+       34   $_DFF_PP0_
+        3   $_DFF_PP1_
+       41   $_NAND_
+       23   $_NOR_
+       10   $_NOT_
+        7   $_ORNOT_
+       24   $_OR_
+        5   $_XNOR_
+       21   $_XOR_
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      443 uart_core
+       56 $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator
+      313 $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx
+       74 $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000
+
+        +----------Count including submodules.
+        | 
+      336 wires
+      497 wire bits
+       46 public wires
+      140 public wire bits
+       32 ports
+       60 port bits
+        - memories
+        - memory bits
+        - processes
+      443 cells
+       35   $_ANDNOT_
+      132   $_AND_
+       37   $_DFFE_PP0P_
+        1   $_DFFE_PP1P_
+       49   $_DFF_PP0_
+        3   $_DFF_PP1_
+        8   $_MUX_
+       52   $_NAND_
+       28   $_NOR_
+       16   $_NOT_
+       10   $_ORNOT_
+       36   $_OR_
+        7   $_XNOR_
+       29   $_XOR_
+        3 submodules
+        1   $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator
+        1   $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx
+        1   $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000
+
+6.26. Executing CHECK pass (checking for obvious problems).
+Checking module uart_core...
+Checking module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator...
+Checking module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000...
+Checking module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx...
+Found and reported 0 problems.
+
+7. Executing CHECK pass (checking for obvious problems).
+Checking module uart_core...
+Checking module $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator...
+Checking module $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000...
+Checking module $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx...
+Found and reported 0 problems.
+
+8. Printing statistics.
+
+=== uart_core ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       14 wires
+       28 wire bits
+       14 public wires
+       28 public wire bits
+       13 ports
+       27 port bits
+        3 submodules
+        1   $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator
+        1   $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx
+        1   $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000
+
+=== $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       34 wires
+       58 wire bits
+        4 public wires
+       16 public wire bits
+        3 ports
+        3 port bits
+       56 cells
+        6   $_ANDNOT_
+       18   $_AND_
+       14   $_DFF_PP0_
+        3   $_NAND_
+        1   $_NOR_
+        2   $_NOT_
+        2   $_OR_
+        2   $_XNOR_
+        8   $_XOR_
+
+=== $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       56 wires
+       87 wire bits
+       12 public wires
+       31 public wire bits
+        8 ports
+       15 port bits
+       74 cells
+        6   $_ANDNOT_
+       14   $_AND_
+       15   $_DFFE_PP0P_
+        1   $_DFFE_PP1P_
+        1   $_DFF_PP0_
+        8   $_MUX_
+        8   $_NAND_
+        4   $_NOR_
+        4   $_NOT_
+        3   $_ORNOT_
+       10   $_OR_
+
+=== $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      232 wires
+      324 wire bits
+       16 public wires
+       65 public wire bits
+        8 ports
+       15 port bits
+      313 cells
+       23   $_ANDNOT_
+      100   $_AND_
+       22   $_DFFE_PP0P_
+       34   $_DFF_PP0_
+        3   $_DFF_PP1_
+       41   $_NAND_
+       23   $_NOR_
+       10   $_NOT_
+        7   $_ORNOT_
+       24   $_OR_
+        5   $_XNOR_
+       21   $_XOR_
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      443 uart_core
+       56 $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator
+      313 $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx
+       74 $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000
+
+        +----------Count including submodules.
+        | 
+      336 wires
+      497 wire bits
+       46 public wires
+      140 public wire bits
+       32 ports
+       60 port bits
+        - memories
+        - memory bits
+        - processes
+      443 cells
+       35   $_ANDNOT_
+      132   $_AND_
+       37   $_DFFE_PP0P_
+        1   $_DFFE_PP1P_
+       49   $_DFF_PP0_
+        3   $_DFF_PP1_
+        8   $_MUX_
+       52   $_NAND_
+       28   $_NOR_
+       16   $_NOT_
+       10   $_ORNOT_
+       36   $_OR_
+        7   $_XNOR_
+       29   $_XOR_
+        3 submodules
+        1   $paramod$d42ca7e95d7a9398afacac6a5c444a8d7ed691cf\baud_generator
+        1   $paramod$e7bd29e6e53c86515431273c9d0602143c80d761\uart_rx
+        1   $paramod\uart_tx\PARITY_MODE=s32'00000000000000000000000000000000
+
+End of script. Logfile hash: 4f2cd6268a
+Yosys 0.72+34 (git sha1 f91aacab1, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+Time spent: 2% 31x opt_expr (0 sec), 2% 24x opt_clean (0 sec), ...
