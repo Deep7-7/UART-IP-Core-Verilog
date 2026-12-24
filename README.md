@@ -1,8 +1,8 @@
-\# UART IP Core — Verilog RTL Design and SystemVerilog Verification
+# UART IP Core — Verilog RTL Design and SystemVerilog Verification
 
 
 
-\## Project Overview
+## Project Overview
 
 
 
@@ -18,55 +18,55 @@ The project also includes Verilog testbenches, SystemVerilog directed and random
 
 
 
-\*\*Project type:\*\* Undergraduate ECE Hardware / VLSI project  
+**Project type:** Undergraduate ECE Hardware / VLSI project
 
-\*\*Design language:\*\* Verilog HDL  
+**Design language:** Verilog HDL
 
-\*\*Verification language:\*\* Verilog and SystemVerilog  
+**Verification language:** Verilog and SystemVerilog
 
-\*\*Simulation:\*\* Icarus Verilog  
+**Simulation:** Icarus Verilog
 
-\*\*Synthesis:\*\* Yosys  
+**Synthesis:** Yosys
 
-\*\*Development environment:\*\* Windows with OSS CAD Suite
-
-
-
-\## Main Features
+**Development environment:** Windows with OSS CAD Suite
 
 
 
-\- 8-bit UART data transmission and reception.
-
-\- Configurable clock frequency and baud rate.
-
-\- LSB-first serial data transmission.
-
-\- UART transmitter with IDLE, START, DATA, PARITY and STOP-related states.
-
-\- UART receiver with serial-input synchronization and data sampling.
-
-\- Two-flop synchronization of the asynchronous RX input.
-
-\- Midpoint validation of the start bit.
-
-\- Even parity and odd parity support.
-
-\- Detection of parity errors.
-
-\- Detection of invalid stop bits and framing errors.
-
-\- TX busy and transmission-done status signals.
-
-\- RX valid and receiver status signals.
-
-\- Reset handling and recovery.
-
-\- Integrated TX-to-RX loopback testing.
+## Main Features
 
 
 
-\## UART Configuration
+- 8-bit UART data transmission and reception.
+
+- Configurable clock frequency and baud rate.
+
+- LSB-first serial data transmission.
+
+- UART transmitter with IDLE, START, DATA, PARITY and STOP-related states.
+
+- UART receiver with serial-input synchronization and data sampling.
+
+- Two-flop synchronization of the asynchronous RX input.
+
+- Midpoint validation of the start bit.
+
+- Even parity and odd parity support.
+
+- Detection of parity errors.
+
+- Detection of invalid stop bits and framing errors.
+
+- TX busy and transmission-done status signals.
+
+- RX valid and receiver status signals.
+
+- Reset handling and recovery.
+
+- Integrated TX-to-RX loopback testing.
+
+
+
+## UART Configuration
 
 
 
@@ -74,7 +74,7 @@ The design supports three parity configurations:
 
 
 
-| Configuration | PARITY\_MODE | Description |
+| Configuration | PARITY_MODE | Description |
 
 |---|---:|---|
 
@@ -90,11 +90,11 @@ Default parameters:
 
 
 
-\- CLOCK\_FREQ = 50,000,000 Hz
+- CLOCK_FREQ = 50,000,000 Hz
 
-\- BAUD\_RATE = 9,600
+- BAUD_RATE = 9,600
 
-\- PARITY\_MODE = 0
+- PARITY_MODE = 0
 
 
 
@@ -102,7 +102,7 @@ The clock frequency, baud rate and parity mode are configurable through module p
 
 
 
-\## Design Architecture
+## Design Architecture
 
 
 
@@ -110,7 +110,7 @@ The project consists of four main RTL modules.
 
 
 
-\### 1. Baud Generator — `baud\_generator.v`
+### 1. Baud Generator — `baud_generator.v`
 
 
 
@@ -122,7 +122,7 @@ These pulses control the timing of UART transmission.
 
 
 
-\### 2. UART Transmitter — `uart\_tx.v`
+### 2. UART Transmitter — `uart_tx.v`
 
 
 
@@ -138,7 +138,7 @@ It also provides transmitter status signals, including busy and transmission-don
 
 
 
-\### 3. UART Receiver — `uart\_rx.v`
+### 3. UART Receiver — `uart_rx.v`
 
 
 
@@ -154,7 +154,7 @@ It provides received data, valid status, parity-error status and framing-error s
 
 
 
-\### 4. UART Core — `uart\_core.v`
+### 4. UART Core — `uart_core.v`
 
 
 
@@ -166,63 +166,63 @@ It provides the main UART interface and connects the internal modules.
 
 
 
-\## Project Folder Structure
+## Project Folder Structure
 
 
 
 ```text
 
-UART\_IP\_CORE/
+UART_IP_CORE/
 
 │
 
 ├── rtl/
 
-│   ├── baud\_generator.v
+│   ├── baud_generator.v
 
-│   ├── uart\_tx.v
+│   ├── uart_tx.v
 
-│   ├── uart\_rx.v
+│   ├── uart_rx.v
 
-│   └── uart\_core.v
+│   └── uart_core.v
 
 │
 
 ├── tb/
 
-│   ├── baud\_generator\_tb.v
+│   ├── baud_generator_tb.v
 
-│   ├── uart\_core\_all\_modes\_exhaustive\_tb.sv
+│   ├── uart_core_all_modes_exhaustive_tb.sv
 
-│   ├── uart\_core\_error\_tb.v
+│   ├── uart_core_error_tb.v
 
-│   ├── uart\_core\_exhaustive\_tb.v
+│   ├── uart_core_exhaustive_tb.v
 
-│   ├── uart\_core\_parity\_tb.v
+│   ├── uart_core_parity_tb.v
 
-│   ├── uart\_core\_sv\_tb.sv
+│   ├── uart_core_sv_tb.sv
 
-│   ├── uart\_core\_tb.v
+│   ├── uart_core_tb.v
 
-│   ├── uart\_loopback\_tb.v
+│   ├── uart_loopback_tb.v
 
-│   ├── uart\_parity\_loopback\_tb.v
+│   ├── uart_parity_loopback_tb.v
 
-│   ├── uart\_rx\_cornercase\_tb.v
+│   ├── uart_rx_cornercase_tb.v
 
-│   ├── uart\_rx\_parity\_tb.v
+│   ├── uart_rx_parity_tb.v
 
-│   ├── uart\_rx\_tb.v
+│   ├── uart_rx_tb.v
 
-│   ├── uart\_tx\_cornercase\_tb.v
+│   ├── uart_tx_cornercase_tb.v
 
-│   ├── uart\_tx\_integration\_tb.v
+│   ├── uart_tx_integration_tb.v
 
-│   ├── uart\_tx\_parity\_tb.v
+│   ├── uart_tx_parity_tb.v
 
-│   ├── uart\_tx\_regression\_tb.v
+│   ├── uart_tx_regression_tb.v
 
-│   └── uart\_tx\_tb.v
+│   └── uart_tx_tb.v
 
 │
 
@@ -230,13 +230,13 @@ UART\_IP\_CORE/
 
 │   ├── waves/
 
-│   └── bug\_tests/
+│   └── bug_tests/
 
 │
 
 ├── reports/
 
-│   └── uart\_synthesis.log
+│   └── uart_synthesis.log
 
 │
 
@@ -254,7 +254,7 @@ UART\_IP\_CORE/
 
 
 
-\## Simulation and Verification
+## Simulation and Verification
 
 
 
@@ -262,7 +262,7 @@ The project contains 17 testbench files covering individual modules, integration
 
 
 
-\### Important Verification Results
+### Important Verification Results
 
 
 
@@ -300,7 +300,7 @@ The project contains 17 testbench files covering individual modules, integration
 
 
 
-\### Loopback Test
+### Loopback Test
 
 
 
@@ -312,15 +312,15 @@ The following data patterns were transmitted and received correctly:
 
 
 
-\- 0x00
+- 0x00
 
-\- 0xFF
+- 0xFF
 
-\- 0x55
+- 0x55
 
-\- 0x3C
+- 0x3C
 
-\- 0xA5
+- 0xA5
 
 
 
@@ -328,7 +328,7 @@ All five loopback transactions passed.
 
 
 
-\### SystemVerilog Verification
+### SystemVerilog Verification
 
 
 
@@ -344,7 +344,7 @@ The test completed 5 directed and 20 randomized transactions successfully.
 
 
 
-\### Deliberate Bug-Injection Testing
+### Deliberate Bug-Injection Testing
 
 
 
@@ -356,11 +356,11 @@ The injected faults involved:
 
 
 
-1\. Incorrect transmitter data shifting.
+1. Incorrect transmitter data shifting.
 
-2\. Incorrect even-parity checking.
+2. Incorrect even-parity checking.
 
-3\. Incorrect stop-bit validation.
+3. Incorrect stop-bit validation.
 
 
 
@@ -368,7 +368,7 @@ All three injected faults were detected by their corresponding testbenches. The 
 
 
 
-\## Waveform Inspection
+## Waveform Inspection
 
 
 
@@ -388,7 +388,7 @@ These waveforms can be inspected using GTKWave to examine clock signals, reset b
 
 
 
-\## Synthesis
+## Synthesis
 
 
 
@@ -402,13 +402,13 @@ Command used:
 
 ```cmd
 
-yosys -l reports\\uart\_synthesis.log -p "read\_verilog -D SYNTHESIS rtl/baud\_generator.v rtl/uart\_tx.v rtl/uart\_rx.v rtl/uart\_core.v; hierarchy -check -top uart\_core; synth -top uart\_core; check; stat"
+yosys -l reports\uart_synthesis.log -p "read_verilog -D SYNTHESIS rtl/baud_generator.v rtl/uart_tx.v rtl/uart_rx.v rtl/uart_core.v; hierarchy -check -top uart_core; synth -top uart_core; check; stat"
 
 ```
 
 
 
-\### Synthesis Results
+### Synthesis Results
 
 
 
@@ -416,7 +416,7 @@ yosys -l reports\\uart\_synthesis.log -p "read\_verilog -D SYNTHESIS rtl/baud\_g
 
 |---|---:|
 
-| Top module | uart\_core |
+| Top module | uart_core |
 
 | Synthesis tool | Yosys 0.72+34 |
 
@@ -432,7 +432,7 @@ The synthesis log is available at:
 
 ```text
 
-reports/uart\_synthesis.log
+reports/uart_synthesis.log
 
 ```
 
@@ -442,25 +442,25 @@ The reported cell count represents generic synthesis cells. It is not an ASIC st
 
 
 
-\## Tools Required
+## Tools Required
 
 
 
-\- Windows operating system.
+- Windows operating system.
 
-\- OSS CAD Suite.
+- OSS CAD Suite.
 
-\- Icarus Verilog (`iverilog` and `vvp`).
+- Icarus Verilog (`iverilog` and `vvp`).
 
-\- Yosys.
+- Yosys.
 
-\- GTKWave for waveform inspection.
+- GTKWave for waveform inspection.
 
-\- Visual Studio Code or another source-code editor.
+- Visual Studio Code or another source-code editor.
 
 
 
-\## Example: Run the UART Loopback Test
+## Example: Run the UART Loopback Test
 
 
 
@@ -474,7 +474,7 @@ Compile:
 
 ```cmd
 
-iverilog -g2012 -o sim\\uart\_loopback\_tb.vvp rtl\\baud\_generator.v rtl\\uart\_tx.v rtl\\uart\_rx.v rtl\\uart\_core.v tb\\uart\_loopback\_tb.v
+iverilog -g2012 -o sim\uart_loopback_tb.vvp rtl\baud_generator.v rtl\uart_tx.v rtl\uart_rx.v rtl\uart_core.v tb\uart_loopback_tb.v
 
 ```
 
@@ -486,7 +486,7 @@ Run:
 
 ```cmd
 
-vvp sim\\uart\_loopback\_tb.vvp
+vvp sim\uart_loopback_tb.vvp
 
 ```
 
@@ -506,7 +506,7 @@ Total bytes transferred: 5
 
 
 
-\## Current Design Limitations
+## Current Design Limitations
 
 
 
@@ -514,19 +514,19 @@ This project focuses on a practical undergraduate RTL design and verification sc
 
 
 
-\- The data width is fixed at 8 bits.
+- The data width is fixed at 8 bits.
 
-\- No FIFO buffering is implemented.
+- No FIFO buffering is implemented.
 
-\- Requests received while the transmitter is busy are not queued.
+- Requests received while the transmitter is busy are not queued.
 
-\- APB, AXI and DMA interfaces are not implemented.
+- APB, AXI and DMA interfaces are not implemented.
 
-\- No FPGA board demonstration or ASIC physical implementation is included.
+- No FPGA board demonstration or ASIC physical implementation is included.
 
-\- Baud-rate timing uses integer clock division, so the generated baud rate may differ slightly from the requested rate when the clock frequency is not an exact multiple of the baud rate.
+- Baud-rate timing uses integer clock division, so the generated baud rate may differ slightly from the requested rate when the clock frequency is not an exact multiple of the baud rate.
 
-\- Verification uses simulation-based testbenches and immediate SystemVerilog assertions; it does not implement UVM, concurrent SVA-based verification or covergroups.
+- Verification uses simulation-based testbenches and immediate SystemVerilog assertions; it does not implement UVM, concurrent SVA-based verification or covergroups.
 
 
 
@@ -534,7 +534,7 @@ These features are outside the current project scope.
 
 
 
-\## Conclusion
+## Conclusion
 
 
 
