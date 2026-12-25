@@ -1,550 +1,159 @@
-# UART IP Core — Verilog RTL Design and SystemVerilog Verification
+# UART IP Core - Verilog RTL Design and SystemVerilog Verification
 
+A modular 8-bit UART design implemented in Verilog HDL, with simulation-based verification using Verilog and SystemVerilog testbenches and generic logic synthesis using Yosys.
 
+**Repository:** [Deep7-7/UART-IP-Core-Verilog](https://github.com/Deep7-7/UART-IP-Core-Verilog)
 
-## Project Overview
+## Project overview
 
+The design integrates four RTL modules:
 
+- `baud_generator.v` - generates baud-rate timing ticks from the system clock.
+- `uart_tx.v` - converts parallel 8-bit data into an LSB-first UART serial frame.
+- `uart_rx.v` - synchronizes and samples the incoming serial stream, reconstructs the byte, and checks parity and stop-bit status.
+- `uart_core.v` - top-level module that integrates the baud generator, transmitter, and receiver.
 
-This project implements a parameterized UART (Universal Asynchronous Receiver/Transmitter) IP Core using Verilog HDL.
+The project is intended as an undergraduate RTL design and verification portfolio project. It demonstrates module-level RTL development, integration, simulation, debugging, and generic synthesis.
 
+## Features
 
+- 8-bit UART data path; data is transmitted least-significant bit first.
+- Parameterized clock frequency and baud rate.
+- Three parity configurations:
+  - **8N1** - 8 data bits, no parity, 1 stop bit (`PARITY_MODE=0`).
+  - **8E1** - 8 data bits, even parity, 1 stop bit (`PARITY_MODE=1`).
+  - **8O1** - 8 data bits, odd parity, 1 stop bit (`PARITY_MODE=2`).
+- Two-flop synchronizer on the asynchronous RX input.
+- Start-bit midpoint validation.
+- TX status outputs including `tx_busy` and `tx_done`.
+- RX status outputs including `rx_valid`, `rx_busy`, `parity_error`, and `framing_error`.
+- Simulation testbenches for unit-level, integration, corner-case, parity, and error-recovery checks.
 
-The design includes a baud-rate generator, UART transmitter, UART receiver, and an integrated top-level UART core. It supports standard 8-bit UART communication with configurable parity modes.
+## Default configuration
 
+| Parameter | Default value |
+|---|---:|
+| `CLOCK_FREQ` | 50,000,000 Hz |
+| `BAUD_RATE` | 9,600 baud |
+| `PARITY_MODE` | 0 (8N1) |
 
+The baud generator uses integer clock division. When the input clock frequency is not an exact multiple of the requested baud rate, the generated baud rate can differ slightly from the requested value.
 
-The project also includes Verilog testbenches, SystemVerilog directed and randomized verification, exhaustive data testing, error-detection testing, waveform generation, deliberate RTL bug-injection tests, and generic logic synthesis using Yosys.
+## Verification summary
 
+The repository contains 17 testbench files for the RTL modules and integrated UART core.
 
+| Verification activity | Recorded result |
+|---|---:|
+| Exhaustive 8N1 data test | 256 / 256 passed |
+| Exhaustive test across 8N1, 8E1, and 8O1 | 768 / 768 passed |
+| Directed and randomized SystemVerilog test | 25 / 25 transactions passed |
+| TX-to-RX loopback test | 5 / 5 bytes passed |
+| Deliberate RTL bug-injection tests | All 3 injected faults detected |
+| Yosys structural check | 0 problems reported |
 
-**Project type:** Undergraduate ECE Hardware / VLSI project
+The SystemVerilog testbench uses immediate assertions and manually maintained counters for selected data-pattern categories. It does not use UVM, concurrent SVA, or covergroups.
 
-**Design language:** Verilog HDL
+### Error and corner-case tests
 
-**Verification language:** Verilog and SystemVerilog
+The testbenches exercise transmitter busy handling, reset interruption and recovery, receiver false-start handling, invalid stop-bit detection, parity mismatch detection, and recovery after error conditions.
 
-**Simulation:** Icarus Verilog
+### Bug-injection tests
 
-**Synthesis:** Yosys
-
-**Development environment:** Windows with OSS CAD Suite
-
-
-
-## Main Features
-
-
-
-- 8-bit UART data transmission and reception.
-
-- Configurable clock frequency and baud rate.
-
-- LSB-first serial data transmission.
-
-- UART transmitter with IDLE, START, DATA, PARITY and STOP-related states.
-
-- UART receiver with serial-input synchronization and data sampling.
-
-- Two-flop synchronization of the asynchronous RX input.
-
-- Midpoint validation of the start bit.
-
-- Even parity and odd parity support.
-
-- Detection of parity errors.
-
-- Detection of invalid stop bits and framing errors.
-
-- TX busy and transmission-done status signals.
-
-- RX valid and receiver status signals.
-
-- Reset handling and recovery.
-
-- Integrated TX-to-RX loopback testing.
-
-
-
-## UART Configuration
-
-
-
-The design supports three parity configurations:
-
-
-
-| Configuration | PARITY_MODE | Description |
-
-|---|---:|---|
-
-| 8N1 | 0 | 8 data bits, no parity, 1 stop bit |
-
-| 8E1 | 1 | 8 data bits, even parity, 1 stop bit |
-
-| 8O1 | 2 | 8 data bits, odd parity, 1 stop bit |
-
-
-
-Default parameters:
-
-
-
-- CLOCK_FREQ = 50,000,000 Hz
-
-- BAUD_RATE = 9,600
-
-- PARITY_MODE = 0
-
-
-
-The clock frequency, baud rate and parity mode are configurable through module parameters.
-
-
-
-## Design Architecture
-
-
-
-The project consists of four main RTL modules.
-
-
-
-### 1. Baud Generator — `baud_generator.v`
-
-
-
-Generates periodic baud-rate tick pulses from the input clock.
-
-
-
-These pulses control the timing of UART transmission.
-
-
-
-### 2. UART Transmitter — `uart_tx.v`
-
-
-
-Converts parallel 8-bit data into serial UART format.
-
-
-
-It transmits the start bit, eight data bits, optional parity bit and stop bit. Data is transmitted least-significant bit first.
-
-
-
-It also provides transmitter status signals, including busy and transmission-done indications.
-
-
-
-### 3. UART Receiver — `uart_rx.v`
-
-
-
-Receives serial UART data and reconstructs the original 8-bit parallel data.
-
-
-
-The receiver synchronizes its serial input, detects the start bit, samples the incoming data, checks parity when enabled, and checks the stop bit.
-
-
-
-It provides received data, valid status, parity-error status and framing-error status.
-
-
-
-### 4. UART Core — `uart_core.v`
-
-
-
-Integrates the baud generator, transmitter and receiver into one top-level module.
-
-
-
-It provides the main UART interface and connects the internal modules.
-
-
-
-## Project Folder Structure
-
-
-
-```text
-
-UART_IP_CORE/
-
-│
-
-├── rtl/
-
-│   ├── baud_generator.v
-
-│   ├── uart_tx.v
-
-│   ├── uart_rx.v
-
-│   └── uart_core.v
-
-│
-
-├── tb/
-
-│   ├── baud_generator_tb.v
-
-│   ├── uart_core_all_modes_exhaustive_tb.sv
-
-│   ├── uart_core_error_tb.v
-
-│   ├── uart_core_exhaustive_tb.v
-
-│   ├── uart_core_parity_tb.v
-
-│   ├── uart_core_sv_tb.sv
-
-│   ├── uart_core_tb.v
-
-│   ├── uart_loopback_tb.v
-
-│   ├── uart_parity_loopback_tb.v
-
-│   ├── uart_rx_cornercase_tb.v
-
-│   ├── uart_rx_parity_tb.v
-
-│   ├── uart_rx_tb.v
-
-│   ├── uart_tx_cornercase_tb.v
-
-│   ├── uart_tx_integration_tb.v
-
-│   ├── uart_tx_parity_tb.v
-
-│   ├── uart_tx_regression_tb.v
-
-│   └── uart_tx_tb.v
-
-│
-
-├── sim/
-
-│   ├── waves/
-
-│   └── bug_tests/
-
-│
-
-├── reports/
-
-│   └── uart_synthesis.log
-
-│
-
-├── docs/
-
-│
-
-├── backup/
-
-│
-
-└── README.md
-
-```
-
-
-
-## Simulation and Verification
-
-
-
-The project contains 17 testbench files covering individual modules, integration, parity, corner cases, error handling, and exhaustive verification.
-
-
-
-### Important Verification Results
-
-
-
-| Verification | Result |
-
-|---|---|
-
-| Baud generator timing | PASS |
-
-| UART TX basic transmission | PASS |
-
-| UART TX regression | PASS |
-
-| UART TX busy and reset corner cases | PASS |
-
-| UART RX basic reception | PASS |
-
-| UART RX corner cases | PASS |
-
-| TX-RX loopback | PASS |
-
-| Even and odd parity testing | PASS |
-
-| UART core integration | PASS |
-
-| Error detection and recovery | PASS |
-
-| Exhaustive 8N1 data testing | 256/256 PASS |
-
-| Exhaustive testing across all parity modes | 768/768 PASS |
-
-| SystemVerilog directed and randomized testing | 25/25 PASS |
-
-| Deliberate RTL bug-injection tests | All three injected faults detected |
-
-
-
-### Loopback Test
-
-
-
-The loopback test connects the transmitter's serial output to the receiver's serial input.
-
-
-
-The following data patterns were transmitted and received correctly:
-
-
-
-- 0x00
-
-- 0xFF
-
-- 0x55
-
-- 0x3C
-
-- 0xA5
-
-
-
-All five loopback transactions passed.
-
-
-
-### SystemVerilog Verification
-
-
-
-A SystemVerilog testbench performs directed and randomized testing.
-
-
-
-It includes immediate assertions to check received data and error signals, along with manually maintained coverage counters for different data patterns.
-
-
-
-The test completed 5 directed and 20 randomized transactions successfully.
-
-
-
-### Deliberate Bug-Injection Testing
-
-
-
-Three separate faulty RTL copies were created to evaluate whether the verification environment could detect design errors.
-
-
-
-The injected faults involved:
-
-
+Three separate faulty RTL copies were used to check whether the testbenches detect selected design faults:
 
 1. Incorrect transmitter data shifting.
-
-2. Incorrect even-parity checking.
-
+2. Incorrect even-parity comparison.
 3. Incorrect stop-bit validation.
 
+All three injected faults were detected. The faulty copies are kept under `sim/bug_tests/`; the normal design sources remain under `rtl/`.
 
+## Run a loopback simulation
 
-All three injected faults were detected by their corresponding testbenches. The original RTL files were kept separate from the faulty copies.
-
-
-
-## Waveform Inspection
-
-
-
-Simulation waveforms are generated in VCD format and stored in:
-
-
-
-```text
-
-sim/waves/
-
-```
-
-
-
-These waveforms can be inspected using GTKWave to examine clock signals, reset behavior, serial data, baud ticks, transmitter states and receiver outputs.
-
-
-
-## Synthesis
-
-
-
-The design was synthesized using Yosys.
-
-
-
-Command used:
-
-
-
-```cmd
-
-yosys -l reports\uart_synthesis.log -p "read_verilog -D SYNTHESIS rtl/baud_generator.v rtl/uart_tx.v rtl/uart_rx.v rtl/uart_core.v; hierarchy -check -top uart_core; synth -top uart_core; check; stat"
-
-```
-
-
-
-### Synthesis Results
-
-
-
-| Parameter | Result |
-
-|---|---:|
-
-| Top module | uart_core |
-
-| Synthesis tool | Yosys 0.72+34 |
-
-| Generic cell count | 443 |
-
-| Structural problems reported | 0 |
-
-
-
-The synthesis log is available at:
-
-
-
-```text
-
-reports/uart_synthesis.log
-
-```
-
-
-
-The reported cell count represents generic synthesis cells. It is not an ASIC standard-cell area result or a physical implementation result.
-
-
-
-## Tools Required
-
-
-
-- Windows operating system.
-
-- OSS CAD Suite.
-
-- Icarus Verilog (`iverilog` and `vvp`).
-
-- Yosys.
-
-- GTKWave for waveform inspection.
-
-- Visual Studio Code or another source-code editor.
-
-
-
-## Example: Run the UART Loopback Test
-
-
-
-Open the OSS CAD Suite terminal in the project directory.
-
-
+Run these commands from the project root in the OSS CAD Suite terminal. The example uses Icarus Verilog (`iverilog` and `vvp`).
 
 Compile:
 
-
-
 ```cmd
-
 iverilog -g2012 -o sim\uart_loopback_tb.vvp rtl\baud_generator.v rtl\uart_tx.v rtl\uart_rx.v rtl\uart_core.v tb\uart_loopback_tb.v
-
 ```
-
-
 
 Run:
 
-
-
 ```cmd
-
 vvp sim\uart_loopback_tb.vvp
-
 ```
 
-
-
-The expected result is:
-
-
+Expected final messages include:
 
 ```text
-
 ALL LOOPBACK TESTS PASSED
-
 Total bytes transferred: 5
-
 ```
 
+Simulation `.vvp` outputs and `.vcd` waveform files are local build artifacts and are excluded from version control by `.gitignore`. Open locally generated VCD files with GTKWave to inspect signal timing.
 
+## Synthesis
 
-## Current Design Limitations
+The top-level module is `uart_core`. The design was synthesized using Yosys with the following command from the project root:
 
+```cmd
+yosys -l reports\uart_synthesis.log -p "read_verilog -D SYNTHESIS rtl/baud_generator.v rtl/uart_tx.v rtl/uart_rx.v rtl/uart_core.v; hierarchy -check -top uart_core; synth -top uart_core; check; stat"
+```
 
+Recorded synthesis summary:
 
-This project focuses on a practical undergraduate RTL design and verification scope.
+| Item | Result |
+|---|---:|
+| Yosys version | 0.72+34 |
+| Top module | `uart_core` |
+| Generic synthesis cells | 443 |
+| Structural problems reported by `check` | 0 |
 
+The 443-cell figure is a generic synthesis statistic. It is not an ASIC standard-cell area result, FPGA resource utilization report, timing sign-off, or physical implementation result. The synthesis log is stored in `reports/uart_synthesis.log`.
 
+## Repository structure
+
+```text
+UART-IP-Core-Verilog/
+├── rtl/
+│   ├── baud_generator.v
+│   ├── uart_tx.v
+│   ├── uart_rx.v
+│   └── uart_core.v
+├── tb/
+│   └── 17 Verilog and SystemVerilog testbench files
+├── sim/
+│   ├── bug_tests/
+│   └── uart_core_synth.json
+├── reports/
+│   └── uart_synthesis.log
+├── docs/
+│   └── UART_Project_Report.md
+├── .gitignore
+└── README.md
+```
+
+## Tools used
+
+- Verilog HDL
+- SystemVerilog
+- Icarus Verilog
+- Yosys
+- GTKWave
+- OSS CAD Suite
+- Git and GitHub
+
+## Current scope and limitations
 
 - The data width is fixed at 8 bits.
+- There is no FIFO buffering; a transmit request received while TX is busy is not queued.
+- APB, AXI, and DMA interfaces are not implemented.
+- No FPGA-board demonstration has been performed.
+- No ASIC physical design, place-and-route, or silicon implementation has been performed.
+- Baud-rate generation uses integer division, so a small baud-rate deviation is possible for some clock/baud combinations.
+- Verification is simulation-based; UVM, concurrent SVA, and covergroups are not part of this project.
 
-- No FIFO buffering is implemented.
+## Detailed report
 
-- Requests received while the transmitter is busy are not queued.
-
-- APB, AXI and DMA interfaces are not implemented.
-
-- No FPGA board demonstration or ASIC physical implementation is included.
-
-- Baud-rate timing uses integer clock division, so the generated baud rate may differ slightly from the requested rate when the clock frequency is not an exact multiple of the baud rate.
-
-- Verification uses simulation-based testbenches and immediate SystemVerilog assertions; it does not implement UVM, concurrent SVA-based verification or covergroups.
-
-
-
-These features are outside the current project scope.
-
-
-
-## Conclusion
-
-
-
-The UART IP Core demonstrates the design and integration of a basic serial communication interface using Verilog HDL.
-
-
-
-The project covers RTL development, modular design, simulation, directed and randomized verification, exhaustive data testing, error detection, deliberate bug-injection testing, waveform inspection and generic logic synthesis.
-
-
-
-It provides a practical foundation for understanding entry-level RTL design and digital verification concepts used in Hardware and VLSI engineering.
-
+See [`docs/UART_Project_Report.md`](docs/UART_Project_Report.md) for the project objectives, architecture, verification methodology, results, synthesis summary, and limitations.
